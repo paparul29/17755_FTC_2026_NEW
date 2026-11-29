@@ -20,8 +20,8 @@ public class Constants {
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
         c.frontLeftName.set("lf");
         c.frontRightName.set("rf");
-        c.backLeftName.set("lb");
-        c.backRightName.set("rb");
+        c.backLeftName.set("lr");
+        c.backRightName.set("rr");
         c.frontLeftDirection.set(DcMotorSimple.Direction.FORWARD);
         c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
         c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);

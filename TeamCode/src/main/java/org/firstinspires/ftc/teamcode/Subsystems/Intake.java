@@ -32,11 +32,11 @@ public class Intake extends SubsystemBase {
 
     public void intakePieces(){
         //setIntakeVelocity();
-        intakeMotor.setPower(1.0);
+        intakeMotor.setPower(-1.0);
     }
 
     public void outTakePieces(){
-        intakeMotor.setPower(-1.0);
+        intakeMotor.setPower(1.0);
     }
 
     public void stopIntake(){

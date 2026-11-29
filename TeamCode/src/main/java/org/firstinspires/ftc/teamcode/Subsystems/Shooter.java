@@ -23,12 +23,12 @@ public class Shooter extends SubsystemBase {
     private final PIDFController m_pidfController;
 
     //Aggressive PID
-    public static double kP = 25,//0.016,
+    public static double kP = 0.0023,//0.016,
                          kI = 0.0,
-                         kD = 0.1,//0.0,
-                         kF = 0.00019;//0.00020;//0.0002545; //0.000185
+                         kD = 0,//0.0,
+                         kF = 0.000237;//0.00020;//0.0002545; //0.000185
 
-    public static double setPoint = 3700.0;
+    public static double setPoint = 2600;
 
     private static final double TICKS_PER_REV = 28.0;
 
@@ -52,7 +52,7 @@ public class Shooter extends SubsystemBase {
 
         this.tl = tl;
 
-        shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 

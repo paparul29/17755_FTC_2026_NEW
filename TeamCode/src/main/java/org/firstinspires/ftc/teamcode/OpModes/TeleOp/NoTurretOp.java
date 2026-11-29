@@ -3,9 +3,12 @@ package org.firstinspires.ftc.teamcode.OpModes.TeleOp;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
 import com.seattlesolvers.solverslib.command.RunCommand;
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.StartEndCommand;
+import com.seattlesolvers.solverslib.command.WaitCommand;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
@@ -56,7 +59,7 @@ public class NoTurretOp extends CommandOpMode {
 
         g1.getGamepadButton(GamepadKeys.Button.START).whenPressed(() -> m_drive.resetHeading());
 
-        g1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
+      /*  g1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
                 .whileHeld(new ParallelCommandGroup(
                         new UseShooterPID(m_shooter), //() -> shootingParameters().flywheelRPM),
                         new AimDriveCommand(m_drive,
@@ -64,11 +67,20 @@ public class NoTurretOp extends CommandOpMode {
                                 () -> -g1.getLeftX(),
                                 telemetry)));
 
+       */
+
         g1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
-                .whileHeld(new StartEndCommand(
-                        () -> { m_feeder.reverseFeeder(); m_intake.intakePieces(); },
-                        this::stopIntakeAndFeeder,
-                        m_intake, m_feeder));
+                .whileHeld(new UseShooterPID(m_shooter));
+
+
+        g1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
+                .whileHeld(new SequentialCommandGroup(
+                        new InstantCommand(() -> m_feeder.reverseFeeder(), m_feeder),
+                        new WaitCommand(200),
+                        new InstantCommand(() -> m_intake.intakePieces(), m_intake)));
+
+        g1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
+                .whenReleased(this::stopIntakeAndFeeder);
 
         g1.getGamepadButton(GamepadKeys.Button.CIRCLE)
                 .whileHeld(new StartEndCommand(
@@ -82,8 +94,16 @@ public class NoTurretOp extends CommandOpMode {
         g1.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .whenPressed(() -> m_flower.flower());
 
-        new Trigger(() -> g1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.5)
+      /*  new Trigger(() -> g1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.3)
                 .whileActiveOnce(new StartEndCommand(
+                        () -> { m_intake.outTakePieces(); m_feeder.reverseFeeder(); },
+                        this::stopIntakeAndFeeder,
+                        m_intake, m_feeder));
+
+       */
+
+        g1.getGamepadButton(GamepadKeys.Button.Y)
+                .whileHeld(new StartEndCommand(
                         () -> { m_intake.intakePieces(); m_feeder.feedPieces(); },
                         this::stopIntakeAndFeeder,
                         m_intake, m_feeder));

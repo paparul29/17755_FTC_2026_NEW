@@ -36,11 +36,11 @@ public class Feeder extends SubsystemBase {
 
     public void feedPieces(){
         //setFeederVelocity();
-        feederMotor.setPower(1.0);
+        feederMotor.setPower(-1.0);
     }
 
     public void reverseFeeder(){
-        feederMotor.setPower(-1.0);
+        feederMotor.setPower(1.0);
     }
 
     public void setFeederPower(double power){
